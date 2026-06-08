@@ -1,0 +1,45 @@
+{
+	"/": [
+		"src/routes/+page.ts"
+	],
+	"/api/recipes": [
+		"src/routes/api/recipes/+server.ts"
+	],
+	"/api/recipes/[id]": [
+		"src/routes/api/recipes/[id]/+server.ts"
+	],
+	"/api/recipes/[id]/diff": [
+		"src/routes/api/recipes/[id]/diff/+server.ts"
+	],
+	"/api/recipes/[id]/evolution": [
+		"src/routes/api/recipes/[id]/evolution/+server.ts"
+	],
+	"/api/recipes/[id]/versions": [
+		"src/routes/api/recipes/[id]/versions/+server.ts"
+	],
+	"/api/recipes/[id]/versions/[versionId]": [
+		"src/routes/api/recipes/[id]/versions/[versionId]/+server.ts"
+	],
+	"/api/recipes/[id]/versions/[versionId]/clone": [
+		"src/routes/api/recipes/[id]/versions/[versionId]/clone/+server.ts"
+	],
+	"/api/recipes/[id]/versions/[versionId]/rollback": [
+		"src/routes/api/recipes/[id]/versions/[versionId]/rollback/+server.ts"
+	],
+	"/api/tags": [
+		"src/routes/api/tags/+server.ts"
+	],
+	"/recipes/new": [],
+	"/recipes/[id]": [
+		"src/routes/recipes/[id]/+page.ts"
+	],
+	"/recipes/[id]/evolution": [
+		"src/routes/recipes/[id]/evolution/+page.ts"
+	],
+	"/recipes/[id]/new-version": [
+		"src/routes/recipes/[id]/new-version/+page.ts"
+	],
+	"/tags": [
+		"src/routes/tags/+page.ts"
+	]
+}

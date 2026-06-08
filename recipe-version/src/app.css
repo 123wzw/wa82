@@ -1,0 +1,115 @@
+:root {
+	--color-bg: #0f1117;
+	--color-surface: #1a1d27;
+	--color-surface-2: #242836;
+	--color-border: #2e3347;
+	--color-text: #e4e6f0;
+	--color-text-muted: #8b8fa8;
+	--color-primary: #6c8cff;
+	--color-primary-hover: #8ba4ff;
+	--color-accent: #ff7eb3;
+	--color-success: #4ade80;
+	--color-danger: #f87171;
+	--color-warning: #fbbf24;
+	--color-added: #22c55e;
+	--color-added-bg: rgba(34, 197, 94, 0.12);
+	--color-deleted: #ef4444;
+	--color-deleted-bg: rgba(239, 68, 68, 0.12);
+	--color-modified: #f59e0b;
+	--color-modified-bg: rgba(245, 158, 11, 0.12);
+	--radius: 8px;
+	--radius-lg: 12px;
+	--shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+	--transition: 150ms ease;
+}
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+html, body {
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+	background: var(--color-bg);
+	color: var(--color-text);
+	line-height: 1.6;
+	min-height: 100vh;
+}
+
+a {
+	color: var(--color-primary);
+	text-decoration: none;
+	transition: color var(--transition);
+}
+
+a:hover {
+	color: var(--color-primary-hover);
+}
+
+button {
+	cursor: pointer;
+	font-family: inherit;
+	font-size: inherit;
+	border: none;
+	background: none;
+	color: inherit;
+}
+
+input, textarea, select {
+	font-family: inherit;
+	font-size: inherit;
+	color: var(--color-text);
+	background: var(--color-surface-2);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius);
+	padding: 0.5rem 0.75rem;
+	outline: none;
+	transition: border-color var(--transition);
+}
+
+input:focus, textarea:focus, select:focus {
+	border-color: var(--color-primary);
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.5rem 1rem;
+	border-radius: var(--radius);
+	font-weight: 500;
+	transition: all var(--transition);
+}
+
+.btn-primary {
+	background: var(--color-primary);
+	color: #fff;
+}
+
+.btn-primary:hover {
+	background: var(--color-primary-hover);
+}
+
+.btn-danger {
+	background: var(--color-danger);
+	color: #fff;
+}
+
+.btn-danger:hover {
+	opacity: 0.9;
+}
+
+.btn-ghost {
+	border: 1px solid var(--color-border);
+	color: var(--color-text);
+}
+
+.btn-ghost:hover {
+	background: var(--color-surface-2);
+}
+
+.btn-sm {
+	padding: 0.3rem 0.7rem;
+	font-size: 0.85rem;
+}

@@ -1,0 +1,99 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Recipe {
+  id          String          @id @default(cuid())
+  title       String
+  description String          @default("")
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  versions    RecipeVersion[]
+  tags        RecipeTag[]
+}
+
+model RecipeVersion {
+  id             String          @id @default(cuid())
+  recipeId       String
+  versionNumber  Int
+  commitMessage  String          @default("")
+  parentVersionId String?
+  createdAt      DateTime        @default(now())
+  recipe         Recipe          @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+  parentVersion  RecipeVersion?  @relation("VersionChain", fields: [parentVersionId], references: [id])
+  childVersions  RecipeVersion[] @relation("VersionChain")
+  ingredients    Ingredient[]
+  steps          Step[]
+  cookingParams  CookingParam[]
+  tags           VersionTag[]
+
+  @@unique([recipeId, versionNumber])
+  @@index([recipeId])
+  @@index([versionNumber])
+}
+
+model Ingredient {
+  id          String        @id @default(cuid())
+  versionId   String
+  name        String
+  amount      String
+  unit        String
+  orderIndex  Int
+  version     RecipeVersion @relation(fields: [versionId], references: [id], onDelete: Cascade)
+
+  @@index([versionId])
+}
+
+model Step {
+  id          String        @id @default(cuid())
+  versionId   String
+  orderIndex  Int
+  description String
+  version     RecipeVersion @relation(fields: [versionId], references: [id], onDelete: Cascade)
+
+  @@index([versionId])
+}
+
+model CookingParam {
+  id          String        @id @default(cuid())
+  versionId   String
+  key         String
+  value       String
+  version     RecipeVersion @relation(fields: [versionId], references: [id], onDelete: Cascade)
+
+  @@unique([versionId, key])
+  @@index([versionId])
+}
+
+model Tag {
+  id          String      @id @default(cuid())
+  name        String      @unique
+  color       String      @default("#6c8cff")
+  recipeTags  RecipeTag[]
+  versionTags VersionTag[]
+}
+
+model RecipeTag {
+  id        String   @id @default(cuid())
+  recipeId  String
+  tagId     String
+  recipe    Recipe   @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+  tag       Tag      @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@unique([recipeId, tagId])
+}
+
+model VersionTag {
+  id        String        @id @default(cuid())
+  versionId String
+  tagId     String
+  version   RecipeVersion @relation(fields: [versionId], references: [id], onDelete: Cascade)
+  tag       Tag           @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@unique([versionId, tagId])
+}
